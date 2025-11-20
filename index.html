@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncy Ball Ultra - Залипательная игра!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="game-container">
+        <div class="header">
+            <h1 class="game-title">
+                <span class="title-word">B</span>
+                <span class="title-word">O</span>
+                <span class="title-word">U</span>
+                <span class="title-word">N</span>
+                <span class="title-word">C</span>
+                <span class="title-word">Y</span>
+                <span class="title-spacer"></span>
+                <span class="title-word">B</span>
+                <span class="title-word">A</span>
+                <span class="title-word">L</span>
+                <span class="title-word">L</span>
+            </h1>
+            <div class="subtitle">ULTRA EDITION</div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                        <span class="label">Очки</span>
+                        <span id="score" class="value">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-info">
+                        <span class="label">Рекорд</span>
+                        <span id="highscore" class="value">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-info">
+                        <span class="label">Бонусы</span>
+                        <span id="bonusScore" class="value">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas"></canvas>
+        
+        <div id="startScreen" class="overlay">
+            <div class="overlay-content">
+                <h2 class="menu-title">🎮 ВЫБЕРИ СВОЙ СТИЛЬ</h2>
+                
+                <div class="section">
+                    <h3 class="section-title">ДИЗАЙН ШАРИКА</h3>
+                    <div class="ball-selector">
+                        <div class="ball-option" data-skin="fire">
+                            <div class="ball-preview ball-fire"></div>
+                            <span class="ball-name">🔥 Огонь</span>
+                        </div>
+                        <div class="ball-option" data-skin="ice">
+                            <div class="ball-preview ball-ice"></div>
+                            <span class="ball-name">❄️ Лёд</span>
+                        </div>
+                        <div class="ball-option" data-skin="electric">
+                            <div class="ball-preview ball-electric"></div>
+                            <span class="ball-name">⚡ Молния</span>
+                        </div>
+                        <div class="ball-option" data-skin="rainbow">
+                            <div class="ball-preview ball-rainbow"></div>
+                            <span class="ball-name">🌈 Радуга</span>
+                        </div>
+                        <div class="ball-option" data-skin="neon">
+                            <div class="ball-preview ball-neon"></div>
+                            <span class="ball-name">💎 Неон</span>
+                        </div>
+                        <div class="ball-option active" data-skin="galaxy">
+                            <div class="ball-preview ball-galaxy"></div>
+                            <span class="ball-name">🌌 Галактика</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">УРОВЕНЬ СЛОЖНОСТИ</h3>
+                    <div class="difficulty-selector">
+                        <div class="difficulty-option" data-difficulty="easy">
+                            <div class="difficulty-icon">😊</div>
+                            <div class="difficulty-name">Лёгкий</div>
+                            <div class="difficulty-desc">Для новичков</div>
+                        </div>
+                        <div class="difficulty-option active" data-difficulty="normal">
+                            <div class="difficulty-icon">😎</div>
+                            <div class="difficulty-name">Нормальный</div>
+                            <div class="difficulty-desc">Сбалансированный</div>
+                        </div>
+                        <div class="difficulty-option" data-difficulty="hard">
+                            <div class="difficulty-icon">😈</div>
+                            <div class="difficulty-name">Сложный</div>
+                            <div class="difficulty-desc">Для профи</div>
+                        </div>
+                        <div class="difficulty-option" data-difficulty="insane">
+                            <div class="difficulty-icon">💀</div>
+                            <div class="difficulty-name">Безумие</div>
+                            <div class="difficulty-desc">Невозможно!</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">💪 ПАУЭР-АПЫ</h3>
+                    <div class="powerups-info">
+                        <div class="powerup-item">
+                            <span class="powerup-icon">🛡️</span>
+                            <span class="powerup-name">Щит</span>
+                            <span class="powerup-desc">Защита от удара</span>
+                        </div>
+                        <div class="powerup-item">
+                            <span class="powerup-icon">⏰</span>
+                            <span class="powerup-name">Замедление</span>
+                            <span class="powerup-desc">Время идёт медленнее</span>
+                        </div>
+                        <div class="powerup-item">
+                            <span class="powerup-icon">🚀</span>
+                            <span class="powerup-name">Ускорение</span>
+                            <span class="powerup-desc">Полёт через препятствия</span>
+                        </div>
+                        <div class="powerup-item">
+                            <span class="powerup-icon">🧲</span>
+                            <span class="powerup-name">Магнит</span>
+                            <span class="powerup-desc">Притягивает бонусы</span>
+                        </div>
+                        <div class="powerup-item">
+                            <span class="powerup-icon">💎</span>
+                            <span class="powerup-name">Алмазы</span>
+                            <span class="powerup-desc">Много очков</span>
+                        </div>
+                        <div class="powerup-item">
+                            <span class="powerup-icon">⭐</span>
+                            <span class="powerup-name">Звёзды</span>
+                            <span class="powerup-desc">Дополнительные очки</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls-info">
+                    <div class="control-item">
+                        <span class="control-key">ЛКМ / ПРОБЕЛ</span>
+                        <span class="control-action">Прыжок</span>
+                    </div>
+                </div>
+                
+                <button id="startButton" class="btn-primary">
+                    <span class="btn-text">НАЧАТЬ ИГРУ</span>
+                    <span class="btn-glow"></span>
+                </button>
+            </div>
+        </div>
+        
+        <div id="gameOverScreen" class="overlay hidden">
+            <div class="overlay-content">
+                <h2 class="game-over-title">💥 ИГРА ОКОНЧЕНА</h2>
+                <div class="score-display">
+                    <div class="final-score-label">Твой счёт</div>
+                    <div id="finalScore" class="final-score-value">0</div>
+                </div>
+                <div class="bonus-stats">
+                    <div class="bonus-item">
+                        <span class="bonus-label">Бонусных очков:</span>
+                        <span id="finalBonusScore" class="bonus-value">0</span>
+                    </div>
+                    <div class="bonus-item">
+                        <span class="bonus-label">Пауэр-апов собрано:</span>
+                        <span id="finalPowerupsCollected" class="bonus-value">0</span>
+                    </div>
+                </div>
+                <p id="newRecord" class="new-record-badge hidden">
+                    <span class="trophy-icon">🏆</span>
+                    НОВЫЙ РЕКОРД!
+                    <span class="trophy-icon">🏆</span>
+                </p>
+                <div class="game-over-buttons">
+                    <button id="restartButton" class="btn-primary">
+                        <span class="btn-text">ИГРАТЬ СНОВА</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                    <button id="menuButton" class="btn-secondary">
+                        <span class="btn-text">МЕНЮ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-info">
+            <div class="info-badge" id="difficultyBadge">⚡ НОРМАЛЬНЫЙ</div>
+            <div class="info-badge" id="skinBadge">🌌 ГАЛАКТИКА</div>
+        </div>
+        
+        <!-- Индикаторы активных пауэр-апов -->
+        <div class="powerup-indicators" id="powerupIndicators"></div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
